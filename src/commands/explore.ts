@@ -1,5 +1,5 @@
 import type { PluginCommandContext, PluginCommandResult } from "../types/plugin-api.js";
-import { formatMissingArgsUsage, formatScaffoldedReply } from "./shared.js";
+import { formatMissingArgsUsage, formatModeSteeredReply } from "./shared.js";
 
 export async function handleExploreCommand(
   ctx: PluginCommandContext,
@@ -8,5 +8,5 @@ export async function handleExploreCommand(
   if (!query) {
     return formatMissingArgsUsage("explore", "<query>");
   }
-  return formatScaffoldedReply({ mode: "explore", query });
+  return formatModeSteeredReply({ mode: "explore", query });
 }

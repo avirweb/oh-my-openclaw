@@ -4,10 +4,14 @@ import { ADVANCED_AGENT_MODES, getAdvancedAgentMode } from "./modes.js";
 describe("advanced-agents mode definitions", () => {
   it("defines all required modes", () => {
     expect(Object.keys(ADVANCED_AGENT_MODES).sort()).toEqual([
+      "atlas",
       "explore",
+      "hephaestus",
       "librarian",
       "oracle",
       "planner",
+      "prometheus",
+      "sisyphus",
     ]);
   });
 

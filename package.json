@@ -2,6 +2,7 @@
   "name": "@oh-my-openclaw/advanced-agents",
   "version": "0.1.0",
   "description": "Standalone OpenClaw advanced agents and deep research plugin",
+  "license": "MIT",
   "type": "module",
   "private": true,
   "scripts": {
@@ -16,7 +17,9 @@
   },
   "devDependencies": {
     "@types/node": "^22.13.10",
-    "openclaw": ">=2026.2.6"
+    "openclaw": ">=2026.2.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
   },
   "openclaw": {
     "extensions": [

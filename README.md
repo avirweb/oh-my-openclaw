@@ -2,12 +2,22 @@
 
 Standalone OpenClaw plugin that adds specialized agent modes and deep local research commands.
 
+## Attribution
+
+Original invention and core inspiration for the Sisyphus-style orchestration patterns comes from **YeonGyu Kim** ([@code-yeongyu](https://github.com/code-yeongyu)), author of [oh-my-opencode](https://github.com/code-yeongyu/oh-my-opencode).
+
+This repository is an independent adaptation for OpenClaw workflows.
+
 ## Packed Agents
 
 - Planner - task decomposition and execution planning
 - Oracle - architecture and technical reasoning
 - Librarian - documentation and implementation research
 - Explore - codebase mapping and pattern discovery
+- Hephaestus - autonomous deep implementation and verification
+- Prometheus - strategic planning and acceptance criteria design
+- Sisyphus - iterative execution with completion discipline
+- Atlas - architecture mapping and dependency cartography
 
 ## Commands
 
@@ -15,6 +25,20 @@ Standalone OpenClaw plugin that adds specialized agent modes and deep local rese
 - `/oracle <question>` - oracle mode scaffold
 - `/librarian <question>` - librarian mode scaffold
 - `/explore <question>` - explore mode scaffold
+- `/hephaestus <goal>` - deep execution mode
+- `/prometheus <goal>` - strategic planning mode
+- `/sisyphus <goal>` - iterative completion mode
+- `/atlas <goal>` - architecture mapping mode
+- `/steer <prompt>` - detect steering words and recommend the best mode
+
+## Steering Words
+
+The plugin now recognizes upstream-style steering keywords plus expanded thesaurus variants.
+
+- Ultrawork family: `ultrawork`, `ulw`, `ultrathink`, `deep think`, `maximum effort`, `full throttle`
+- Search family: `search`, `find`, `locate`, `lookup`, `scan`, `trace`, `hunt`, `comb`, `scour`, `sift`, `trawl`, `where is`, `show me`, `list all`
+- Analyze family: `analyze`, `analyse`, `investigate`, `examine`, `research`, `audit`, `evaluate`, `assess`, `dissect`, `deconstruct`, `appraise`, `parse`, `think through`, `sort out`, `why is`, `how does`
+- Multi-language support includes Korean, Japanese, Chinese, and Vietnamese search/analyze terms from upstream oh-my-opencode patterns.
 
 ## Install (Agentic - Recommended For Humans)
 
@@ -48,3 +72,7 @@ npm run release:version -- patch
 ```
 
 After bumping, update `CHANGELOG.md` in the same commit.
+
+## License
+
+MIT. See `LICENSE`.

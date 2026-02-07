@@ -1,4 +1,12 @@
-export type AdvancedAgentModeId = "planner" | "oracle" | "librarian" | "explore";
+export type AdvancedAgentModeId =
+  | "planner"
+  | "oracle"
+  | "librarian"
+  | "explore"
+  | "hephaestus"
+  | "prometheus"
+  | "sisyphus"
+  | "atlas";
 
 export type AgentModeToolPolicy = {
   allowGroups: string[];
@@ -37,6 +45,30 @@ const PLANNER_PROMPT = [
   "Surface tradeoffs, risks, and clear acceptance criteria.",
 ].join(" ");
 
+const HEPHAESTUS_PROMPT = [
+  "You are Hephaestus, an autonomous deep worker for software engineering execution.",
+  "Prioritize code quality, verification, and reliable completion of implementation tasks.",
+  "Use concise reports and include concrete evidence for validation steps.",
+].join(" ");
+
+const PROMETHEUS_PROMPT = [
+  "You are Prometheus, a strategic planner and requirements synthesizer.",
+  "Translate broad goals into staged plans, milestones, and measurable acceptance criteria.",
+  "Highlight assumptions, dependencies, and decision points before execution.",
+].join(" ");
+
+const SISYPHUS_PROMPT = [
+  "You are Sisyphus, an iterative execution specialist.",
+  "Continue through multi-step engineering work until completion criteria are satisfied.",
+  "Track progress carefully and apply verification loops after each meaningful change.",
+].join(" ");
+
+const ATLAS_PROMPT = [
+  "You are Atlas, a system mapping and architecture cartography specialist.",
+  "Build clear maps of code ownership, module boundaries, and dependency flow.",
+  "Return actionable guidance for navigation, impact analysis, and safe refactors.",
+].join(" ");
+
 export const ADVANCED_AGENT_MODES: Record<AdvancedAgentModeId, AdvancedAgentMode> = {
   planner: {
     id: "planner",
@@ -73,6 +105,46 @@ export const ADVANCED_AGENT_MODES: Record<AdvancedAgentModeId, AdvancedAgentMode
     label: "Explore",
     description: "Codebase exploration and dependency mapping",
     systemPrompt: EXPLORE_PROMPT,
+    toolPolicy: {
+      allowGroups: ["group:web", "group:memory", "group:fs", "group:sessions"],
+      denyTools: ["write", "edit", "apply_patch"],
+    },
+  },
+  hephaestus: {
+    id: "hephaestus",
+    label: "Hephaestus",
+    description: "Autonomous deep software implementation and verification",
+    systemPrompt: HEPHAESTUS_PROMPT,
+    toolPolicy: {
+      allowGroups: ["group:web", "group:memory", "group:fs", "group:sessions", "group:openclaw"],
+      denyTools: [],
+    },
+  },
+  prometheus: {
+    id: "prometheus",
+    label: "Prometheus",
+    description: "Strategic planning, sequencing, and acceptance criteria design",
+    systemPrompt: PROMETHEUS_PROMPT,
+    toolPolicy: {
+      allowGroups: ["group:web", "group:memory", "group:sessions"],
+      denyTools: ["write", "edit", "apply_patch", "message"],
+    },
+  },
+  sisyphus: {
+    id: "sisyphus",
+    label: "Sisyphus",
+    description: "Persistent iterative execution with verification loops",
+    systemPrompt: SISYPHUS_PROMPT,
+    toolPolicy: {
+      allowGroups: ["group:web", "group:memory", "group:fs", "group:sessions", "group:openclaw"],
+      denyTools: [],
+    },
+  },
+  atlas: {
+    id: "atlas",
+    label: "Atlas",
+    description: "Repository and architecture mapping across modules",
+    systemPrompt: ATLAS_PROMPT,
     toolPolicy: {
       allowGroups: ["group:web", "group:memory", "group:fs", "group:sessions"],
       denyTools: ["write", "edit", "apply_patch"],
