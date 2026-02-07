@@ -1,0 +1,26 @@
+{
+  "name": "@oh-my-openclaw/advanced-agents",
+  "version": "0.1.0",
+  "description": "Standalone OpenClaw advanced agents and deep research plugin",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "install:agentic": "bash ./scripts/install-agentic.sh",
+    "release:version": "bash ./scripts/release-version.sh",
+    "version:patch": "npm version patch --no-git-tag-version",
+    "version:minor": "npm version minor --no-git-tag-version",
+    "version:major": "npm version major --no-git-tag-version"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.2.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "openclaw": ">=2026.2.6"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

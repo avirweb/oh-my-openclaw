@@ -1,0 +1,9 @@
+{
+  "id": "advanced-agents",
+  "kind": "extension",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
