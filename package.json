@@ -1,6 +1,6 @@
 {
   "name": "@oh-my-openclaw/advanced-agents",
-  "version": "0.1.0",
+  "version": "1.1.0",
   "description": "Standalone OpenClaw advanced agents and deep research plugin",
   "license": "MIT",
   "type": "module",

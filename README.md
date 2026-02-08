@@ -21,6 +21,7 @@ This repository is an independent adaptation for OpenClaw workflows.
 
 ## Commands
 
+### Agent Modes
 - `/research <topic>` - model-driven iterative local research using your configured `openclaw.json` model
 - `/oracle <question>` - oracle mode scaffold
 - `/librarian <question>` - librarian mode scaffold
@@ -30,6 +31,22 @@ This repository is an independent adaptation for OpenClaw workflows.
 - `/sisyphus <goal>` - iterative completion mode
 - `/atlas <goal>` - architecture mapping mode
 - `/steer <prompt>` - detect steering words and recommend the best mode
+
+### Auto-Rescue (Session Recovery)
+
+Automatic session recovery and checkpoint management for long-running tasks:
+
+- **CLI Commands:**
+  - `openclaw rescue status` - Show auto-rescue status
+  - `openclaw rescue trigger <session-key>` - Manually trigger recovery
+  - `openclaw rescue list` - List all rescue records
+
+- **Agent Tool:**
+  - `rescue.enable()` - Enable monitoring for current session
+  - `rescue.checkpoint("task description")` - Create manual checkpoint
+  - `rescue.status()` - Check monitoring status
+
+Auto-rescue monitors sessions, persists checkpoints every 30s, detects failures, and automatically recovers with preserved context. Escalates after 3 failed attempts.
 
 ## Steering Words
 
