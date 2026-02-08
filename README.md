@@ -57,15 +57,36 @@ The plugin now recognizes upstream-style steering keywords plus expanded thesaur
 - Analyze family: `analyze`, `analyse`, `investigate`, `examine`, `research`, `audit`, `evaluate`, `assess`, `dissect`, `deconstruct`, `appraise`, `parse`, `think through`, `sort out`, `why is`, `how does`
 - Multi-language support includes Korean, Japanese, Chinese, and Vietnamese search/analyze terms from upstream oh-my-opencode patterns.
 
-## Install (Agentic - Recommended For Humans)
+## Install (Safe - Recommended)
 
-Ask your AI agent to run this exact installer:
+The safe installer handles everything automatically with rollback protection:
 
 ```bash
-bash ~/oh-my-openclaw/scripts/install-agentic.sh
+# Clone the repository
+git clone https://github.com/avirweb/oh-my-openclaw.git ~/oh-my-openclaw
+
+# Run the safe installer
+bash ~/oh-my-openclaw/scripts/install-safe.sh
 ```
 
-This installer is non-interactive and idempotent for agent workflows.
+**What the safe installer does:**
+1. ✅ Checks prerequisites (openclaw, git, jq)
+2. ✅ Backs up your existing `~/.openclaw/openclaw.json`
+3. ✅ Installs the extension to `~/.openclaw/extensions/oh-my-openclaw/`
+4. ✅ Updates `openclaw.json` with plugin configuration
+5. ✅ Stops and restarts the OpenClaw gateway
+6. ✅ Validates the installation (retries up to 3 times)
+7. ✅ Runs post-install tests
+
+**Auto-Recovery:** If any step fails, the installer automatically:
+- Restores your previous `openclaw.json` configuration
+- Rolls back any partial changes
+- Reports what went wrong
+
+**Non-interactive mode:**
+```bash
+bash ~/oh-my-openclaw/scripts/install-safe.sh --yes
+```
 
 ## Manual Install (Fallback)
 
